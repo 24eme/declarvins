@@ -44,7 +44,7 @@ class cravateApiLiberationReserveTask extends sfBaseTask
         }
         $result = [];
         foreach ($submissions as $submission) {
-            if (strpos('-todelete', $submission) !== false) {
+            if (strpos($submission, '-todelete') !== false) {
                 continue;
             }
             if (in_array($submission, ['.', '..'])) {
