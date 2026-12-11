@@ -43,8 +43,11 @@ EOF;
     		}
     		closedir($dir);
     	}
+        $attachment = $csvFile.'/'.date('Ymd').'drm_declaviti_xml.zip';
+        exec('zip -j -r '.$attachment.' '.$csvFile);
     } else {
     	$files = array($csvFile);
+        $attachment = $csvFile;
     }
 
     $nbSuccess = 0;
@@ -157,7 +160,8 @@ EOF;
       }
       $to[] = $interpro->email_contrat_inscription;
   		$mail = $this->getMailer()->compose(sfConfig::get('app_email_from_notification'), $to, "DeclarVins // Rapport import DRM InterSud", $message)->setContentType('text/html');
-  		$this->getMailer()->sendNextImmediately()->send($mail);
+        $mail->attach(Swift_Attachment::fromPath($attachment));
+        $this->getMailer()->sendNextImmediately()->send($mail);
   	}
 
   }
@@ -168,7 +172,7 @@ EOF;
   	//$message .= '<ul>';
   	$message = '';
   	foreach ($rapport as $rapportItem) {
-  		$message .= '<li>'.implode(' | ', $rapportItem).' // Période '.$periode.'</li>';
+  		$message .= '<li>'.implode(' | ', $rapportItem).' // Période '.$periode.' Etablissement '.$etablissementIdentifiant.'</li>';
   	}
   	//$message .= '</ul>';
   	return $message;
