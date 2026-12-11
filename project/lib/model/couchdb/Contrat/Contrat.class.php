@@ -42,7 +42,7 @@ class Contrat extends BaseContrat {
     {
     	$need = false;
     	foreach ($this->etablissements as $etab) {
-    		if ($etab->famille == EtablissementFamilles::FAMILLE_PRODUCTEUR && $etab->zones->exist(ConfigurationZoneClient::ZONE_PROVENCE)) {
+    		if ($etab->famille == EtablissementFamilles::FAMILLE_PRODUCTEUR && $etab->sous_famille != EtablissementFamilles::SOUS_FAMILLE_VENDEUR_RAISIN && $etab->zones->exist(ConfigurationZoneClient::ZONE_PROVENCE)) {
     			$need = true;
     		}
     	}
