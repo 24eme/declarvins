@@ -161,6 +161,7 @@ abstract class acVinCompteSecurityUser extends sfBasicSecurityUser
         }
         if ($this->hasCredential(self::CREDENTIAL_ADMIN)) {
             $this->addCredential(self::CREDENTIAL_OPERATEUR);
+            $this->addCredential(self::CREDENTIAL_FACTURE);
         }
         if ($compte->type == 'CompteProxy') {
             $this->signInCompte(acCouchdbManager::getClient()->retrieveDocumentById($compte->compte_reference));
