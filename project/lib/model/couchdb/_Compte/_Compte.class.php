@@ -44,4 +44,9 @@ abstract class _Compte extends acVinCompte {
     }
 
 		public function getCommentaire() { return null; }
+
+
+    public function getDroitValue($droit) {
+        return null;
+    }
 }
