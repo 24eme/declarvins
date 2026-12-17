@@ -23,6 +23,7 @@ class acVinVracActions extends sfActions
 
 	public function executeIndex(sfWebRequest $request)
     {
+		ini_set('memory_limit', '512M');
         $this->etablissement = EtablissementClient::getInstance()->find($request->getParameter('identifiant'));
     	if (!$this->etablissement && !$this->getUser()->hasCredential(myUser::CREDENTIAL_OPERATEUR)) {
     		return $this->redirect('@acces_interdit');
