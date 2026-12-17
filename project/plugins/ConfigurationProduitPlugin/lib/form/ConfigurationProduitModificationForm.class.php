@@ -108,15 +108,17 @@ class ConfigurationProduitModificationForm extends acCouchdbObjectForm
     		}
     		$object = $object->getDocument()->moveAndClean($object->getHash(), $this->replaceKey($object->getHash(), $this->normalizeKey($values['code'], (($object->getTypeNoeud() == ConfigurationProduitCouleur::TYPE_NOEUD)? false : true))));
     	}
-    	
+
     	if ($object->hasDepartements()) {
     		$object->remove('departements');
     		$departements = $object->add('departements');
     		foreach ($values['noeud_departements'] as $value) {
-    			$departements->add(null, $value['departement']);
+                if (!empty($value['departement'])) {
+    			    $departements->add(null, $value['departement']);
+                }
     		}
     	}
-    	
+
     	if ($object->hasPrestations()) {
     		$object->remove('prestations');
     		$prestations = $object->add('prestations');
@@ -130,13 +132,16 @@ class ConfigurationProduitModificationForm extends acCouchdbObjectForm
     		$object->remove('labels');
     		$labels = $object->add('labels');
     		foreach ($values['noeud_labels'] as $value) {
-    			$labels->add($value['code'], $value['label']);
+                if (!empty($value['code'])) {
+    			    $labels->add($value['code'], $value['label']);
+                }
     		}
     	}
     	if ($this->getObject()->hasCvo()) {
     		$object->droits->remove('cvo');
     		$droits = $object->droits->add('cvo');
     		foreach ($values['noeud_droits_cvo'] as $value) {
+                if (empty($value['date'])) continue;
     			$date = $value['date'];
     			$date = explode('/', $date);
     			$date = $date[2].'-'.$date[1].'-'.$date[0];
@@ -151,6 +156,7 @@ class ConfigurationProduitModificationForm extends acCouchdbObjectForm
     		$object->droits->remove('douane');
     		$droits = $object->droits->add('douane');
     		foreach ($values['noeud_droits_douane'] as $value) {
+                if (empty($value['date'])) continue;
     			$date = $value['date'];
     			$date = explode('/', $date);
     			$date = $date[2].'-'.$date[1].'-'.$date[0];
@@ -173,6 +179,7 @@ class ConfigurationProduitModificationForm extends acCouchdbObjectForm
     		$object->remove('organismes');
     		$organismes = $object->add('organismes');
     		foreach ($values['noeud_organismes'] as $value) {
+                if (empty($value['date'])) continue;
     			$date = $value['date'];
     			$date = explode('/', $date);
     			$date = $date[2].'-'.$date[1].'-'.$date[0];
